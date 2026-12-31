@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💕</title>
+<style>
+  :root{
+    --pink:#ff6b9d;
+    --deep:#d6336c;
+    --soft:#ffe3ec;
+    --cream:#fff5f8;
+    --ink:#5a2a3d;
+    --gold:#ffb3c6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffd6e3 0%, transparent 55%),
+      radial-gradient(1000px 500px at 110% 10%, #ffe8cf 0%, transparent 50%),
+      linear-gradient(160deg,#fff5f8 0%,#ffe3ec 45%,#ffd9e6 100%);
+    color:var(--ink);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* floating hearts background */
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .hearts span{
+    position:absolute;bottom:-40px;font-size:22px;opacity:.45;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{ to{transform:translateY(-110vh) rotate(360deg);opacity:0} }
+
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* HERO */
+  header{text-align:center;padding:68px 0 24px}
+  .kicker{
+    display:inline-block;background:#fff;color:var(--deep);
+    padding:8px 18px;border-radius:999px;font-weight:600;font-size:.78rem;
+    letter-spacing:.14em;text-transform:uppercase;
+    box-shadow:0 8px 24px rgba(214,51,108,.18);
+  }
+  h1{
+    font-size:clamp(2.3rem,7vw,4.4rem);line-height:1.05;margin:18px 0 10px;
+    background:linear-gradient(120deg,var(--deep),var(--pink),#ff8fb3);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-weight:800;
+  }
+  header p{font-size:1.08rem;color:#8a5468;max-width:560px;margin:0 auto}
+  .beat{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin:40px 0 10px;padding-left:4px}
+  .timeline::before{
+    content:"";position:absolute;left:28px;top:12px;bottom:40px;width:3px;
+    background:linear-gradient(var(--gold),var(--pink),transparent);border-radius:3px;
+  }
+  @media(max-width:620px){.timeline::before{left:18px}}
+
+  .month{position:relative;padding:14px 0 46px 72px}
+  @media(max-width:620px){.month{padding-left:52px}}
+  .dot{
+    position:absolute;left:10px;top:16px;width:40px;height:40px;border-radius:50%;
+    background:#fff;border:3px solid var(--pink);display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;box-shadow:0 6px 16px rgba(214,51,108,.25);z-index:2;
+  }
+  @media(max-width:620px){.dot{left:0;width:38px;height:38px}}
+  .month-label{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .month-label b{font-size:1.5rem;color:var(--deep);font-weight:800}
+  .month-label span{color:#b07d90;font-size:.85rem;font-weight:600}
+
+  .card{
+    background:rgba(255,255,255,.88);backdrop-filter:blur(6px);
+    border-radius:22px;padding:22px;margin-top:14px;
+    box-shadow:0 16px 38px rgba(214,51,108,.14);border:1px solid #ffd3e0;
+  }
+  .card.filled{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+  @media(max-width:720px){.card.filled{grid-template-columns:1fr}}
+
+  /* polaroid screenshot */
+  .shots{display:flex;flex-direction:column;gap:18px}
+  .polaroid{
+    background:#fff;padding:12px 12px 16px;border-radius:6px;
+    box-shadow:0 14px 30px rgba(180,60,100,.22);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1.4),box-shadow .35s;
+  }
+  .polaroid.tl{transform:rotate(-2.2deg)}
+  .polaroid.tr{transform:rotate(2deg)}
+  .polaroid:hover{transform:rotate(0) scale(1.03);box-shadow:0 22px 44px rgba(180,60,100,.32)}
+  .polaroid img{width:100%;border-radius:4px;display:block;cursor:zoom-in}
+  .polaroid .cap{
+    text-align:center;margin-top:10px;color:var(--deep);
+    font-family:'Segoe Script','Comic Sans MS',cursive;font-size:.95rem;
+  }
+
+  /* empty slot */
+  .slot{
+    aspect-ratio:4/5;border-radius:10px;overflow:hidden;
+    background:repeating-linear-gradient(45deg,#ffeef4,#ffeef4 12px,#ffe3ec 12px,#ffe3ec 24px);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    color:#d98aa6;text-align:center;padding:16px;border:2px dashed #ffbcd0;
+  }
+  .slot .plus{font-size:2.3rem;line-height:1}
+  .slot small{font-size:.74rem;margin-top:8px;font-weight:600}
+
+  /* story */
+  .story h4{color:var(--deep);font-size:1.05rem;margin-bottom:10px;font-weight:800}
+  .story p{line-height:1.7;margin-bottom:12px;color:#6b3a4e;font-size:1rem}
+  .story .draft{color:#c08aa0;font-style:italic}
+  .reaction{
+    margin-top:14px;background:#fff0f5;border-left:4px solid var(--pink);
+    border-radius:10px;padding:12px 14px;font-size:.95rem;color:#8a4a62;
+  }
+  .reaction b{color:var(--deep)}
+
+  /* QUESTION */
+  .q{
+    margin-top:18px;background:linear-gradient(135deg,#fff,#fff4f8);
+    border:1px dashed var(--pink);border-radius:16px;padding:20px;text-align:center;
+  }
+  .q h5{font-size:1.1rem;color:var(--deep);margin-bottom:16px;line-height:1.35}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:52px;align-items:center}
+  button{font:inherit;font-weight:700;font-size:1rem;border:none;cursor:pointer;padding:12px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s}
+  .yes{background:linear-gradient(120deg,var(--pink),var(--deep));color:#fff;box-shadow:0 10px 24px rgba(214,51,108,.4)}
+  .yes:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 14px 30px rgba(214,51,108,.55)}
+  .no{background:#fff;color:#b06;border:2px solid #ffc2d4}
+  .reveal{max-height:0;opacity:0;overflow:hidden;transition:all .6s ease;color:var(--deep);font-weight:600}
+  .reveal.show{max-height:320px;opacity:1;margin-top:18px}
+  .reveal .big{font-size:1.3rem;display:block;margin-bottom:8px}
+
+  .lo--meter{height:15px;background:#ffe0ea;border-radius:999px;overflow:hidden;margin:14px auto 6px;max-width:340px}
+  .lo--fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--deep));transition:width 2s cubic-bezier(.2,.8,.2,1)}
+  .lo--fill.go{width:101%}
+  .lo--label{font-weight:800;color:var(--deep)}
+
+  footer{text-align:center;padding:40px 20px 70px;color:#a06a80}
+  footer .sig{font-family:'Segoe Script','Comic Sans MS',cursive;font-size:1.4rem;color:var(--deep)}
+
+  .confetti{position:fixed;top:0;font-size:24px;pointer-events:none;z-index:120;animation:fall 2.6s linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:0}}
+
+  .note{max-width:620px;margin:26px auto 0;background:#fff7fa;border:1px dashed #ffb3c6;border-radius:16px;padding:16px 20px;color:#a06a80;font-size:.9rem;text-align:center}
+  .note b{color:var(--deep)}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(60,20,35,.82);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:95%;max-height:92%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<div class="wrap">
+  <header>
+    <span class="kicker">Our story, month by month 💌</span>
+    <h1>Sharayu &amp; Preetam <span class="beat">💕</span></h1>
+    
+  </header>
+
+  <div class="timeline">
+
+    <!-- ===================== SEPTEMBER ===================== -->
+    <section class="month">
+      <div class="dot">🌱</div>
+      <div class="month-label"><b>September</b><span>where it all began</span></div>
+      <div class="card filled">
+        <div class="shots">
+          <div class="polaroid tl">
+            <img src="images/sep-loveyou.png" alt="The first I love you text" onclick="zoom(this.src)">
+            <div class="cap">the first time I said it 🥹</div>
+          </div>
+          <div class="polaroid tr">
+            <img src="images/sep-letter.png" alt="Sharayu's handwritten letter" onclick="zoom(this.src)">
+            <div class="cap">…and the letter you wrote me back ✨</div>
+          </div>
+        </div>
+        <div class="story">
+          <h4>The first "I love you" 🌱</h4>
+          <p>It was 2:30 in the morning — dark, quiet, and I just couldn't hold it in for one more second. I started typing everything I felt: how I crave your presence, your chatter, your laugh, the hugs, the moments… everything about you. And then I finally wrote the three words I'd been carrying around: <em>I love you, Sharu.</em></p>
+          <p>Honestly? I was <em>so</em> excited to say it — my heart was racing as I hit send. No more hiding it behind hints; I wanted you to read it in plain words. And when you woke up and said it made you fall for me a little more every day… that was the morning I knew this was the real thing. 💞</p>
+          <div class="reaction">
+            <b>You woke up to it and wrote:</b><br>
+            "You have no idea how much it means to me.. you make it so easy to fall for you a little more every day ✨ Lotsss of lovee baby ❤️"
+          </div>
+
+          <p style="margin-top:14px">And then you did something that completely melted me — you wrote me a letter <em>back</em>. In your own handwriting, "Dear Peetam… the first time I saw you, I felt something I couldn't explain. Maybe it was love at first sight… I really, truly love you." You'd been planning to save it for my birthday in some fancy way, but you couldn't wait. You signed it, "So Mr. Peetam Kalagekar, here it is, loud &amp; clear — I LOVE YOU &amp; I always will. Yours, Sharu ✨"</p>
+          <p>A girl writing me a whole letter, by hand, just to say she loves me — I read it over and over, and honestly, I'll never get over it. 🥹💞</p>
+          <div class="q">
+            <h5>Do you want to know how long I'd been dying to finally type those three words? 🥺</h5>
+            <div class="btns">
+              <button class="yes" onclick="showReveal('rSep')">Yes 💖</button>
+              <button class="no" data-no>No</button>
+            </div>
+            <div class="reveal" id="rSep">
+              <span class="big">Way, way longer than 2:30 AM. 💗</span>
+              I just needed the courage — and you're the one who gave me that.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OCTOBER (FILLED) ===================== -->
+    <section class="month">
+      <div class="dot">🍂</div>
+      <div class="month-label"><b>October</b><span>the notebook &amp; the pen</span></div>
+      <div class="card filled">
+        <div class="shots">
+          <div class="polaroid tl">
+            <img src="images/oct-letter.png" alt="Handwritten letter to Sharayu" onclick="zoom(this.src)">
+            <div class="cap">the letter I wrote for you ✍️</div>
+          </div>
+          <div class="polaroid tr">
+            <img src="images/oct-chat.png" alt="Sharayu's reaction on WhatsApp" onclick="zoom(this.src)">
+            <div class="cap">…and the way you replied 🥹</div>
+          </div>
+          <div class="polaroid tl">
+            <img src="images/oct-heart.png" alt="Sharayu pouring her heart out" onclick="zoom(this.src)">
+            <div class="cap">the night you said it all 💓</div>
+          </div>
+          <div class="polaroid tr">
+            <img src="images/oct-tears.png" alt="The happy tears conversation" onclick="zoom(this.src)">
+            <div class="cap">the happy tears I told you about 🥹</div>
+          </div>
+        </div>
+
+        <div class="story">
+          <h4>How I felt, writing that page 🍂</h4>
+          <p>There was a notebook and a pen just lying on my table that afternoon. I wasn't planning anything — but the second I picked up the pen, every thought in my head was <em>you</em>. So I just started: <em>"Hi Sharayu…"</em></p>
+          <p>Writing it, I felt this quiet, steady warmth — not nervous, just <em>sure</em>. I told you I'm like that notebook: some pages already written, some still blank, some just memories. And then you came along and started writing your own stories into mine — in ink made of love, care, laughter, and this strange peace I never had before.</p>
+          <p>By the last line I wasn't worried about what the next page holds anymore. Whatever colours you choose, whatever story you want to tell — that's how dedicated, how devoted, how completely in love with you I am. I closed my eyes, and I meant every word. 💞</p>
+          <div class="reaction">
+            <b>And then you read it:</b> <br>
+            "Omg.. this is so deep.. it means a lot to me.. the way you love me, the way you write about me.. I am so grateful for this… ❤️ <b>I love you Mr Preetam ❤️</b>"
+            <br><span style="opacity:.75">— yeah, that message is framed in my heart forever. 🥰</span>
+          </div>
+
+          <p style="margin-top:14px">And then, a little later, you sent me <em>this</em> — and shona, I was completely taken aback. I read it once, twice, and just sat there in silence, holding my phone. The happiness hit me like a little kid who just got his favourite toffee — that pure, that uncontrollable, that <em>stupidly</em> wide smile. 🧸🍬</p>
+          <div class="reaction">
+            <b>The words that undid me:</b><br>
+            "idk Preetam.. what you did to me.. You bring out the softest version of me, one I never knew I had.. My day feels incomplete without talking to you.. everything just feels easy with you.. I really, really love you. That's it. I just wanted to tell you this right now, so I did.."
+            <br><span style="opacity:.75">— I keep this one for the days I need reminding how lucky I am. 🥹</span>
+          </div>
+
+          <p style="margin-top:14px">And here's the part I almost kept to myself: that afternoon, mid-work, I took a break <em>just</em> to think about you. I started writing — and somewhere in the middle I caught myself smiling with tears in my eyes. Not the sad kind, shona. The happy kind. When I told you, you went quiet — "for 2 seconds kahi suchat nhi mala" — and said you felt so overwhelmed. Honestly? Same. That's the exact feeling I never want to lose. 🥹💞</p>
+
+          <div class="q">
+            <h5>Do you want to know how much I meant every single word on that page? 🥺</h5>
+            <div class="btns">
+              <button class="yes" onclick="loveMeter()">Yes 💖</button>
+              <button class="no" data-no>No</button>
+            </div>
+            <div class="reveal" id="rOct">
+              <div class="lo--meter"><div class="lo--fill" id="fill"></div></div>
+              <span class="lo--label" id="pct">0%</span>
+              <span class="big" style="margin-top:12px">…the bar gave up. 🫠</span>
+              Turns out "how much" doesn't fit on a screen. Off the charts, shona. Every page, every day. 💞
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NOVEMBER ===================== -->
+    <section class="month">
+      <div class="dot">🤍</div>
+      <div class="month-label"><b>November</b><span>the month you held it all together</span></div>
+      <div class="card filled">
+        <div class="shots">
+          <div class="polaroid tl">
+            <img src="images/nov-support.png" alt="You are not alone in anything" onclick="zoom(this.src)">
+            <div class="cap">you're never alone in this 🤍</div>
+          </div>
+          <div class="polaroid tr">
+            <img src="images/nov-cry.png" alt="The call you cried on" onclick="zoom(this.src)">
+            <div class="cap">the call you let yourself cry on 🥹</div>
+          </div>
+        </div>
+        <div class="story">
+          <h4>The month you held it all together 🤍</h4>
+          <p>November wasn't an easy one for you, shona. You were drained — physically, mentally, running on empty — and I could see it. And still, you stayed patient, you kept showing up, and you handled everything with a kind of grace most people couldn't manage even on their best days.</p>
+          <p>So I told you the truest thing I had: <em>"Tu kashat pan ekti nahis — mi ahe tuzyasobat sagalyamadhe."</em> You are not alone in anything. I'm with you, in all of it. And I meant every single word — I'm so proud of how you carried that whole month. 🤍</p>
+          <div class="reaction">
+            <b>What I told you, and meant with my whole heart:</b><br>
+            "I love you baby. And I'm very proud of the way you're handling everything — and I mean every single word I'm saying. ❤️"
+          </div>
+
+          <p style="margin-top:14px">There was that afternoon too — you'd been feeling so frustrated, nothing was making sense, and when my call came you couldn't hold it in and cried while we talked. 🥹 I kept asking, "kaa ga? … tu mhanun pause ghet hotis?" — I just wanted to understand, to help. I hated that I couldn't reach through the phone and hold you right then. But you letting me see you like that, raw and unguarded, is its own kind of trust — and it meant the world to me. I'd take every one of those calls, a thousand times over. 🤍</p>
+          <div class="q">
+            <h5>Do you want to know how proud of you I actually am? 🥹</h5>
+            <div class="btns">
+              <button class="yes" onclick="showReveal('rNov')">Yes 💖</button>
+              <button class="no" data-no>No</button>
+            </div>
+            <div class="reveal" id="rNov">
+              <span class="big">i Blind trust you with evrthing you do and say 💓</span>
+              You thought you were just "getting through it" — I watched you be strong and soft at the very same time. That's everything, Sharu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DECEMBER ===================== -->
+    <section class="month">
+      <div class="dot">❄️</div>
+      <div class="month-label"><b>December</b><span>closing the year with you</span></div>
+      <div class="card filled">
+        <div class="shots">
+          <div class="polaroid tl">
+            <img src="images/dec-attached.png" alt="Getting so emotionally attached" onclick="zoom(this.src)">
+            <div class="cap">your person for everything 🥹</div>
+          </div>
+        </div>
+        <div class="story">
+          <h4>Your person for everything ❄️</h4>
+          <p>By December, something had quietly settled into place. You told me you never imagined yourself feeling like this — "kela hota, but asa lvkr hoil asa nvhta vatla." That you were getting <em>so</em> emotionally attached: whatever happens — mood kharab, rag ala, kytr sangaychay, gossip karaychi, kasatr hoty — it's always "Preetam la bol." Somewhere along the way I'd become your person for every little thing. 🥹</p>
+          <p>And then you said the line I keep closest: now you talk to me every single day, and if you don't, you feel restless — "mi chid chid karte, ani tulach bolte." We're far apart, I know, but I'll always try to be there the moment you need me. And the way you express yourself sometimes… honestly, it just makes me think about you even more. 💞</p>
+          <div class="reaction">
+            <b>The words that said it all:</b><br>
+            "I'm getting so emotionally attached to you.. kaaypn zala, Preetam la bol. Mood kharab ahe Preetam, rag ala Preetam, kytr sangaychay Preetam, gossip karaychi Preetam, kasatr hoty Preetam. 🥹"
+          </div>
+          <div class="q">
+            <h5>Will you let me keep filling these pages with you… forever? 📖❤️</h5>
+            <div class="btns">
+              <button class="yes" onclick="finale()">Yes, forever 🥰</button>
+              <button class="no" data-no>No</button>
+            </div>
+            <div class="reveal" id="rDec">
+              <span class="big">You just made my whole year. 🎉</span>
+              The year's ending, the timing's perfect — Happy New Year, my Sharayu. Here's to a hundred more pages. 🥂💞
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>Made with way too much love,</p>
+    <p class="sig">— Preetam 💘</p>
+  </footer>
+</div>
+
+<div class="lb" id="lb" onclick="this.classList.remove('open')"><img id="lbimg" alt=""></div>
+
+<script>
+  /* floating hearts */
+  (function(){
+    const box=document.getElementById('hearts');
+    const emojis=['💕','💖','💗','💞','🩷','❤️','💓'];
+    for(let i=0;i<20;i++){
+      const s=document.createElement('span');
+      s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(14+Math.random()*22)+'px';
+      s.style.animationDuration=(7+Math.random()*10)+'s';
+      s.style.animationDelay=(Math.random()*10)+'s';
+      box.appendChild(s);
+    }
+  })();
+
+  /* runaway NO buttons */
+  function makeRunaway(btn){
+    function flee(e){
+      if(e) e.preventDefault();
+      const pad=16, vw=window.innerWidth, vh=window.innerHeight;
+      const w=btn.offsetWidth, h=btn.offsetHeight;
+      const x=Math.random()*(vw-w-pad*2)+pad;
+      const y=Math.random()*(vh-h-pad*2)+pad;
+      btn.style.position='fixed';
+      btn.style.left=x+'px';
+      btn.style.top=y+'px';
+      btn.style.zIndex=130;
+      btn.style.transition='left .25s ease, top .25s ease, transform .25s ease';
+      const cur=parseFloat(btn.dataset.scale||'1');
+      const next=Math.max(.55,cur-0.06);
+      btn.dataset.scale=next;
+      btn.style.transform=`rotate(${Math.random()*30-15}deg) scale(${next})`;
+    }
+    btn.addEventListener('mouseenter',flee);
+    btn.addEventListener('mousedown',flee);
+    btn.addEventListener('touchstart',flee,{passive:false});
+    btn.addEventListener('click',flee);
+  }
+  document.querySelectorAll('[data-no]').forEach(makeRunaway);
+
+  function showReveal(id){ document.getElementById(id).classList.add('show'); burst(); }
+
+  function loveMeter(){
+    const r=document.getElementById('rOct'); r.classList.add('show');
+    const fill=document.getElementById('fill'), pct=document.getElementById('pct');
+    setTimeout(()=>fill.classList.add('go'),80);
+    let v=0;
+    const t=setInterval(()=>{
+      v+=3;
+      if(v>=100){v=100;clearInterval(t);setTimeout(()=>pct.textContent='∞%',400);}
+      pct.textContent=v+'%';
+    },50);
+    burst();
+  }
+
+  function finale(){ showReveal('rDec'); for(let i=0;i<5;i++) setTimeout(burst,i*300); }
+
+  function zoom(src){ const lb=document.getElementById('lb'); document.getElementById('lbimg').src=src; lb.classList.add('open'); }
+
+  function burst(){
+    const emojis=['💖','💕','🎉','✨','💘','🩷','💞'];
+    for(let i=0;i<22;i++){
+      const c=document.createElement('div');
+      c.className='confetti';
+      c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left=Math.random()*100+'vw';
+      c.style.animationDelay=(Math.random()*.4)+'s';
+      c.style.fontSize=(16+Math.random()*20)+'px';
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),2800);
+    }
+  }
+</script>
+</body>
+</html>
